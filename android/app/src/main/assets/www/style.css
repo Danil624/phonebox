@@ -1935,8 +1935,8 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 /* Daylight themes: opt-in only. Root variables also reach canvas renderers that read :root. */
 :root[data-theme="light"], :root[data-theme="contrast"] {
   color-scheme: light;
-  --bg: #edf2f7;
-  --card: #ffffff;
+  --bg: #e2e8f0;
+  --card: #f8fafc;
   --card-hi: #e7edf5;
   --line: #b7c4d4;
   --text: #111827;
@@ -1953,9 +1953,9 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
   --day-control: #e7edf5;
 }
 :root[data-theme="contrast"] {
-  --bg: #ffffff;
-  --card: #ffffff;
-  --card-hi: #e2e8f0;
+  --bg: #e5e7eb;
+  --card: #f3f4f6;
+  --card-hi: #d1d5db;
   --line: #475569;
   --text: #000000;
   --muted: #111827;
@@ -2007,3 +2007,44 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
   --text: #eef2f6; --muted: #a5b4c6; --dim: #94a3b8; --line: #465264; --bg: #06080b;
   --card: #171b23; --ok: #22c55e; --err: #ef4444; color: var(--text); color-scheme: dark;
 }
+
+/* Daytime controls: explicitly contrast the glyph with the button, not with the page.
+   Separate selectors keep the media controls readable on older Android WebViews too. */
+:root[data-theme="light"] .ic.play,
+:root[data-theme="contrast"] .ic.play {
+  background: #1d4ed8; color: #fff;
+}
+:root[data-theme="light"] .ic.play:active,
+:root[data-theme="contrast"] .ic.play:active { background: #1e40af; color: #fff; }
+:root[data-theme="light"] .ic.play svg,
+:root[data-theme="contrast"] .ic.play svg { fill: #fff; }
+:root[data-theme="light"] .m-app,
+:root[data-theme="contrast"] .m-app,
+:root[data-theme="light"] .date,
+:root[data-theme="contrast"] .date { color: var(--muted); }
+:root[data-theme="light"] .art-wrap,
+:root[data-theme="contrast"] .art-wrap {
+  background: #dbe3ed; box-shadow: 0 3px 10px rgba(15,23,42,.15);
+}
+:root[data-theme="light"] .art-ph,
+:root[data-theme="contrast"] .art-ph { color: #475569; }
+:root[data-theme="light"] .m-swap,
+:root[data-theme="contrast"] .m-swap { color: #1d4ed8; background: var(--day-control); border-color: var(--line); }
+:root[data-theme="light"] .m-swap:not(.phone) .sw-pc,
+:root[data-theme="contrast"] .m-swap:not(.phone) .sw-pc,
+:root[data-theme="light"] .m-swap.phone .sw-ph,
+:root[data-theme="contrast"] .m-swap.phone .sw-ph { background: #1d4ed8; color: #fff; }
+:root[data-theme="light"] .scrub-tip,
+:root[data-theme="contrast"] .scrub-tip { color: #fff; }
+:root[data-theme="light"] .offline-msg,
+:root[data-theme="contrast"] .offline-msg { background: var(--card); }
+:root[data-theme="light"] input[type=range]::-webkit-slider-runnable-track,
+:root[data-theme="contrast"] input[type=range]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--up) var(--p, 50%), var(--day-track) var(--p, 50%));
+}
+:root[data-theme="light"] input[type=range]::-webkit-slider-thumb,
+:root[data-theme="contrast"] input[type=range]::-webkit-slider-thumb { background: var(--up); }
+:root[data-theme="light"] .w-note,
+:root[data-theme="contrast"] .w-note { background: var(--card); border-color: var(--line); }
+:root[data-theme="light"] .note-t,
+:root[data-theme="contrast"] .note-t { color: var(--text); }

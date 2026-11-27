@@ -254,11 +254,11 @@ test('compact 4-limit quota percentage text scales with widget fontScale',async(
 
 
 test('daylight themes use light surfaces and dark text', async ({page})=>{
-  for (const [theme,background] of [['light','rgb(237, 242, 247)'],['contrast','rgb(255, 255, 255)']]) {
+  for (const [theme,background,card] of [['light','rgb(226, 232, 240)','rgb(248, 250, 252)'],['contrast','rgb(229, 231, 235)','rgb(243, 244, 246)']]) {
     await show(page,{display:{theme}});
     await expect(page.locator('body')).toHaveAttribute('data-theme',theme);
     await expect.poll(()=>css(page.locator('body'),'backgroundColor')).toBe(background);
-    await expect.poll(()=>css(page.locator('.w-note'),'backgroundColor')).toBe('rgb(255, 255, 255)');
+    await expect.poll(()=>css(page.locator('.w-note'),'backgroundColor')).toBe(card);
     await expect.poll(()=>css(page.locator('body'),'color')).toBe(theme==='light'?'rgb(17, 24, 39)':'rgb(0, 0, 0)');
   }
 });
@@ -275,4 +275,18 @@ test('auto daylight theme follows local hours and preserves stock themes', async
   await expect(select.locator('option[value="light"]')).toHaveText('Light');
   await expect(select.locator('option[value="contrast"]')).toHaveText('Contrast');
   await expect(select.locator('option[value="auto"]')).toHaveCount(1);
+});
+
+test('daylight media play and pause glyphs contrast with their button', async ({page})=>{
+  for (const theme of ['light','contrast']) {
+    await show(page,{display:{theme},pages:[{id:'appearance',title:'Appearance',widgets:[
+      {id:'note',type:'note',x:0,y:0,w:4,h:6,options:{}},
+      {id:'media',type:'media',x:4,y:0,w:8,h:6,options:{}}
+    ]}]});
+    const button=page.locator('.w-media .ic.play');
+    await expect(button).toBeVisible();
+    expect(await css(button,'backgroundColor')).toBe('rgb(29, 78, 216)');
+    expect(await css(button.locator('.i-play'),'fill')).toBe('rgb(255, 255, 255)');
+    expect(await css(button.locator('.i-pause'),'fill')).toBe('rgb(255, 255, 255)');
+  }
 });

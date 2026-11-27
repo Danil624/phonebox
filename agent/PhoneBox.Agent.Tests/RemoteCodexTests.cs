@@ -21,7 +21,11 @@ public sealed class RemoteCodexTests
             Assert.Equal(2, remote.Limits.Count);
             Assert.Equal(22d, remote.Limits[0].Percent);
             Assert.Empty(RemoteCodex.Read(file, now + 361_000).Limits);
-            Assert.Empty(RemoteCodex.Read(file, now + 60_000).Limits);
+            var afterReset = RemoteCodex.Read(file, now + 60_000);
+            Assert.Single(afterReset.Limits);
+            Assert.Equal("Weekly", afterReset.Limits[0].Label);
+            Assert.Equal(7d, afterReset.Limits[0].Percent);
+            Assert.NotNull(afterReset.Error);
             Assert.False(RemoteCodex.TryExport(file, reading with { Source = "local" }, now));
         }
         finally { File.Delete(file); }

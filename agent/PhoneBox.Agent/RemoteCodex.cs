@@ -52,9 +52,10 @@ internal static class RemoteCodex
     {
         if (p is null) return Unavailable("Waiting for VM quota file");
         if (p.UpdatedAt is { } at && !Fresh(at, now)) return Unavailable("VM quota is stale");
-        if (p.Limits.Any(l => l.ResetsAt is { } reset && reset <= now))
-            return Unavailable("Waiting for refreshed VM quota");
-        return p;
+        var current = p.Limits.Where(l => l.ResetsAt is null || l.ResetsAt > now).ToArray();
+        if (current.Length == p.Limits.Count) return p;
+        if (current.Length == 0) return Unavailable("Waiting for refreshed VM quota");
+        return p with { Limits = current, Error = "Waiting for refreshed VM quota" };
     }
 
     internal static QuotaProvider Read(string? path, long now)
