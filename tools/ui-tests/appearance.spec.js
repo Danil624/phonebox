@@ -285,8 +285,20 @@ test('daylight media play and pause glyphs contrast with their button', async ({
     ]}]});
     const button=page.locator('.w-media .ic.play');
     await expect(button).toBeVisible();
-    expect(await css(button,'backgroundColor')).toBe('rgb(29, 78, 216)');
+    await expect.poll(()=>css(button,'backgroundColor')).toBe('rgb(29, 78, 216)');
     expect(await css(button.locator('.i-play'),'fill')).toBe('rgb(255, 255, 255)');
     expect(await css(button.locator('.i-pause'),'fill')).toBe('rgb(255, 255, 255)');
   }
+});
+
+test('daylight metric figures lose their dark halo and use stronger type', async ({page})=>{
+  await show(page,{display:{theme:'light'},pages:[{id:'appearance',title:'Appearance',widgets:[
+    {id:'note',type:'note',x:0,y:0,w:4,h:6,options:{}},
+    {id:'cpu',type:'stat',x:4,y:0,w:8,h:6,options:{metric:'cpu'}}
+  ]}]});
+  const tile=page.locator('.w-stat');
+  await expect(tile).toBeVisible();
+  await expect.poll(()=>css(tile.locator('.t-val'),'textShadow')).toBe('none');
+  await expect.poll(()=>css(tile.locator('.t-val b'),'fontWeight')).toBe('700');
+  await expect.poll(()=>css(tile.locator('.t-label'),'color')).toBe('rgb(8, 121, 108)');
 });

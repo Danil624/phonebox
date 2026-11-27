@@ -311,8 +311,14 @@ W.stat = {
   needs: ['state'],
   create(box, { o }) {
     const m = METRICS[o.metric] || METRICS.cpu;
-    const c = color(m.color);
-    box.style.setProperty('--c', c);
+    // Resolve on every state update: theme changes can follow widget construction.
+    const metricColour = () => {
+      const day = ['light', 'contrast'].includes(document.documentElement.dataset.theme);
+      const dayColors = { '#38bdf8': '#0369a1', '#f97316': '#9a3412', '#ef4444': '#b91c1c',
+        '#facc15': '#854d0e', '#a78bfa': '#6d28d9', '#fb7185': '#be123c', '#a3e635': '#3f6212' };
+      return day && dayColors[m.color] ? dayColors[m.color] : color(m.color);
+    };
+    box.style.setProperty('--c', metricColour());
     const canvas = h('canvas');
     const lbl = h('div', 't-label', tp(m.label));
     const val = h('b', null, '—'), unit = h('small'), sub = h('div', 't-sub', ' ');
@@ -328,6 +334,8 @@ W.stat = {
         const pctVal = m.pct?.(s);
         lbl.textContent = pctVal != null && m.label === 'RAM' ? `${tp('RAM')} (${Math.round(pctVal)}%)` : tp(m.label);
         sub.replaceChildren(h('bdi', null, m.sub?.(s) || ' '));
+        const c = metricColour();
+        box.style.setProperty('--c', c);
         chart(canvas, [{ data: hist[m.hist || o.metric] || hist.cpu, color: c, max: m.max(s) }]);
       },
     };

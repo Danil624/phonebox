@@ -2048,3 +2048,35 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 :root[data-theme="contrast"] .w-note { background: var(--card); border-color: var(--line); }
 :root[data-theme="light"] .note-t,
 :root[data-theme="contrast"] .note-t { color: var(--text); }
+
+/* Readable daylight measurements: remove the dark-theme halo and retain semantic colours. */
+:root[data-theme="light"] .w-stat .t-val,
+:root[data-theme="contrast"] .w-stat .t-val,
+:root[data-theme="light"] .w-stat .t-sub,
+:root[data-theme="contrast"] .w-stat .t-sub {
+  text-shadow: none;
+}
+:root[data-theme="light"] .t-val b,
+:root[data-theme="contrast"] .t-val b,
+:root[data-theme="light"] .q-pct,
+:root[data-theme="contrast"] .q-pct,
+:root[data-theme="light"] .g-val,
+:root[data-theme="contrast"] .g-val {
+  color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+:root[data-theme="light"] .t-sub,
+:root[data-theme="contrast"] .t-sub,
+:root[data-theme="light"] .t-val small,
+:root[data-theme="contrast"] .t-val small { color: var(--muted); font-weight: 500; }
+:root[data-theme="light"] .w-stat canvas,
+:root[data-theme="contrast"] .w-stat canvas { opacity: .8; }
+:root[data-theme="light"] .q-pct,
+:root[data-theme="contrast"] .q-pct {
+  font-size: 24px; font-size: min(12cqh, 34px);
+}
+:root[data-theme="light"] .q-pct small,
+:root[data-theme="contrast"] .q-pct small { color: var(--text); font-weight: 600; }
+:root[data-theme="light"] .q-rings-grid .q-pct,
+:root[data-theme="contrast"] .q-rings-grid .q-pct { font-size: 22px; font-size: min(10cqh, 22px); }
+:root[data-theme="light"] .q-left,
+:root[data-theme="contrast"] .q-left { font-weight: 750; }
