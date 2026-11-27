@@ -252,3 +252,27 @@ test('compact 4-limit quota percentage text scales with widget fontScale',async(
   expect(scaledPct).toBeCloseTo(33, 0);
 });
 
+
+test('daylight themes use light surfaces and dark text', async ({page})=>{
+  for (const [theme,background] of [['light','rgb(237, 242, 247)'],['contrast','rgb(255, 255, 255)']]) {
+    await show(page,{display:{theme}});
+    await expect(page.locator('body')).toHaveAttribute('data-theme',theme);
+    await expect.poll(()=>css(page.locator('body'),'backgroundColor')).toBe(background);
+    await expect.poll(()=>css(page.locator('.w-note'),'backgroundColor')).toBe('rgb(255, 255, 255)');
+    await expect.poll(()=>css(page.locator('body'),'color')).toBe(theme==='light'?'rgb(17, 24, 39)':'rgb(0, 0, 0)');
+  }
+});
+test('auto daylight theme follows local hours and preserves stock themes', async ({page})=>{
+  await show(page,{display:{theme:'auto'}});
+  const themes=await page.evaluate(async()=>{
+    const {resolvePanelTheme}=await import('/panel/main.js');
+    return [6,7,19,20].map(hour=>resolvePanelTheme('auto',new Date(2026,10,27,hour)))
+      .concat(resolvePanelTheme('graphite'),resolvePanelTheme('unknown'));
+  });
+  expect(themes).toEqual(['default','light','light','default','graphite','default']);
+  await page.goto('/settings/#general');
+  const select=page.locator('select[data-bind="display.theme"]');
+  await expect(select.locator('option[value="light"]')).toHaveText('Light');
+  await expect(select.locator('option[value="contrast"]')).toHaveText('Contrast');
+  await expect(select.locator('option[value="auto"]')).toHaveCount(1);
+});

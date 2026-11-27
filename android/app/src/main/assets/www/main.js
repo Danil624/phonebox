@@ -2720,6 +2720,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) undi
 export function tick() {
   if (lastHour12 !== null && hour12() !== lastHour12) { buildLayout(); renderRulesBtn(); }
   const now = new Date();
+  if (cfg.display?.theme === 'auto') applyPanelTheme('auto', now);
   $('nClock').textContent = fmtNightClock(now);
   $('nDate').textContent = now.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
   if (darkSince && Date.now() - darkSince > 30_000) darkRoom = true;
@@ -2759,13 +2760,24 @@ function applyWallpaper(w = {}) {
   }
 }
 
+// Auto is based on the phone/browser's local clock, independent of the sleep screen.
+export function resolvePanelTheme(theme, now = new Date()) {
+  if (theme === 'auto') return now.getHours() >= 7 && now.getHours() < 20 ? 'light' : 'default';
+  return ['amoled', 'midnight', 'warm', 'graphite', 'light', 'contrast'].includes(theme) ? theme : 'default';
+}
+function applyPanelTheme(theme, now = new Date()) {
+  const resolved = resolvePanelTheme(theme, now);
+  if (document.body.dataset.theme === resolved && document.documentElement.dataset.theme === resolved) return;
+  document.body.dataset.theme = resolved;
+  document.documentElement.dataset.theme = resolved;
+}
 export function applyDisplay() {
   const d = cfg.display || {};
   const langChanged = I18n ? I18n.setLang(d.language || 'auto') : false;
   LOCALE = I18n ? I18n.getLocale() : 'en-GB';
   I18n?.applyDom();
   // theme and accent apply in the preview and the browser too
-  document.body.dataset.theme = ['amoled', 'midnight', 'warm', 'graphite'].includes(d.theme) ? d.theme : 'default';
+  applyPanelTheme(d.theme);
   const accent = hexToRgb(d.accent);
   const before = DEFAULT_AMBIENT;
   DEFAULT_AMBIENT = accent || '45, 212, 191';

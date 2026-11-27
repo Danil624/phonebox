@@ -1930,3 +1930,80 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 .ly-note[hidden] { display: none; }
 .w-lyrics:not(.timed):not(.plain) .ly-note { margin: auto; }
 .ly-credit { position: absolute; right: 10px; top: 9px; font-size: 9px; letter-spacing: .1em; color: var(--dim); }
+
+
+/* Daylight themes: opt-in only. Root variables also reach canvas renderers that read :root. */
+:root[data-theme="light"], :root[data-theme="contrast"] {
+  color-scheme: light;
+  --bg: #edf2f7;
+  --card: #ffffff;
+  --card-hi: #e7edf5;
+  --line: #b7c4d4;
+  --text: #111827;
+  --muted: #334155;
+  --dim: #475569;
+  --cpu: #08796c;
+  --gpu: #3f6212;
+  --ram: #6d28d9;
+  --net: #92400e;
+  --up: #1d4ed8;
+  --ok: #166534;
+  --err: #b91c1c;
+  --day-track: #cbd5e1;
+  --day-control: #e7edf5;
+}
+:root[data-theme="contrast"] {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --card-hi: #e2e8f0;
+  --line: #475569;
+  --text: #000000;
+  --muted: #111827;
+  --dim: #334155;
+  --day-track: #94a3b8;
+  --day-control: #e2e8f0;
+}
+/* The class list is explicit so dark themes, media images and the night clock are untouched. */
+:root[data-theme="light"] body::before,
+:root[data-theme="contrast"] body::before { display: none; }
+:root[data-theme="light"] #overview,
+:root[data-theme="contrast"] #overview { background: var(--bg); }
+:root[data-theme="light"] :is(#dots.pagebar,#ptitle,.ov-tile,#wake .note,#navCard,#navChip,.p-sheet,.session-panel,.session-panel-head,.note-card,.ap-detail,.ap-custom input),
+:root[data-theme="contrast"] :is(#dots.pagebar,#ptitle,.ov-tile,#wake .note,#navCard,#navChip,.p-sheet,.session-panel,.session-panel-head,.note-card,.ap-detail,.ap-custom input) {
+  background: var(--card); color: var(--text); border-color: var(--line);
+}
+:root[data-theme="light"] :is(.mini-btn,.ov-map span,.nv-btn,.sess,.ps-btn,.deck-channel,.deck-button,.deck-hold,.radio-card,.radio-carousel .radio-card,.sq-now,.sq-cover,.deck-trackpad,.deck-trackpad-bar),
+:root[data-theme="contrast"] :is(.mini-btn,.ov-map span,.nv-btn,.sess,.ps-btn,.deck-channel,.deck-button,.deck-hold,.radio-card,.radio-carousel .radio-card,.sq-now,.sq-cover,.deck-trackpad,.deck-trackpad-bar) {
+  background: var(--day-control); border-color: var(--line);
+}
+:root[data-theme="light"] :is(.p-bar,.deck-meter),
+:root[data-theme="contrast"] :is(.p-bar,.deck-meter) { background: var(--day-track); }
+/* Pseudo-elements cannot be matched inside :is() on all engines. */
+:root[data-theme="light"] .bar::before, :root[data-theme="contrast"] .bar::before { background: var(--day-track); }
+:root[data-theme="light"] :is(.g-dial .bg,.q-dial .bg,.nv-ring circle),
+:root[data-theme="contrast"] :is(.g-dial .bg,.q-dial .bg,.nv-ring circle) { stroke: var(--day-track); }
+:root[data-theme="light"] :is(#dots i,.q-dot),
+:root[data-theme="contrast"] :is(#dots i,.q-dot) { background: var(--day-track); }
+:root[data-theme="light"] :is(#dots i.on,.q-dot.active),
+:root[data-theme="contrast"] :is(#dots i.on,.q-dot.active) { background: var(--up); }
+:root[data-theme="light"] :is(.page-all,.page-pause,.radio-name,.sess .tl.codex,.sess .tl.grok,.nv-btn.go,.radio-card.is-playing .radio-name),
+:root[data-theme="contrast"] :is(.page-all,.page-pause,.radio-name,.sess .tl.codex,.sess .tl.grok,.nv-btn.go,.radio-card.is-playing .radio-name) { color: var(--text); }
+:root[data-theme="light"] :is(.q-left,.q-pace.calm),
+:root[data-theme="contrast"] :is(.q-left,.q-pace.calm) { color: var(--ok); }
+:root[data-theme="light"] :is(.q-pace.fast,.sess.busy .ds),
+:root[data-theme="contrast"] :is(.q-pace.fast,.sess.busy .ds) { color: var(--net); }
+:root[data-theme="light"] :is(.q-pace.over,.q-alert,.q-err,.sess.waiting .ds,#offline,.status .smini,.ps-btn.danger),
+:root[data-theme="contrast"] :is(.q-pace.over,.q-alert,.q-err,.sess.waiting .ds,#offline,.status .smini,.ps-btn.danger) { color: var(--err); }
+:root[data-theme="light"] :is(.q-logo,.q-plan,.status .upd,.sess .tl.cursor,.sess .tl.antigravity,.sess .tl.opencode),
+:root[data-theme="contrast"] :is(.q-logo,.q-plan,.status .upd,.sess .tl.cursor,.sess .tl.antigravity,.sess .tl.opencode) { color: var(--up); }
+:root[data-theme="light"] .q-dial .fg, :root[data-theme="contrast"] .q-dial .fg { filter: none; stroke: var(--up); }
+:root[data-theme="light"] .w-title, :root[data-theme="contrast"] .w-title { color: var(--text); }
+:root[data-theme="contrast"] .card { border-width: 2px; }
+:root[data-theme="contrast"] .w-title { font-weight: 800; }
+:root[data-theme="light"] .ap-detail, :root[data-theme="contrast"] .ap-detail,
+:root[data-theme="light"] .ap-custom input, :root[data-theme="contrast"] .ap-custom input { background: #161b24; color: #f1f5f9; }
+/* Approval prompt is deliberately a dark overlay, including when the day panel is light. */
+:root[data-theme="light"] #approval, :root[data-theme="contrast"] #approval {
+  --text: #eef2f6; --muted: #a5b4c6; --dim: #94a3b8; --line: #465264; --bg: #06080b;
+  --card: #171b23; --ok: #22c55e; --err: #ef4444; color: var(--text); color-scheme: dark;
+}

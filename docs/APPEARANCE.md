@@ -84,3 +84,7 @@ Supported style values are `default`, `cards`, `flat`, `borderless` and `seamles
 `default`, `sans`, `rounded`, `condensed`, `serif` and `mono`, and `fontScale` is clamped between `50` and `200`.
 Omitted/null properties inherit. Zero and false are explicit choices. Imported numeric values are bounded;
 unknown style or font names are discarded, and appearance does not accept arbitrary CSS.
+
+## Daylight themes (fork)
+
+In **General → Display → Theme**, choose **Light**, **Contrast** (white surfaces, darker labels and stronger borders), or **Auto** (Light from 07:00 until 20:00 local time, Default otherwise). Auto does not change the separate Night mode settings. Existing themes are unchanged. Disable dark wallpaper or night mode if they reduce daylight readability.
