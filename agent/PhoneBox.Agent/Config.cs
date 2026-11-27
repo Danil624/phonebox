@@ -11,6 +11,9 @@ public sealed class AgentConfig
     internal const int DefaultLibreHardwareMonitorPort = 8085;
 
     public CodexBarConfig CodexBar { get; set; } = new();
+    // Agent-only absolute JSON file paths. Never sent through ToPublic().
+    public string? RemoteCodexImportPath { get; set; }
+    public string? RemoteCodexExportPath { get; set; }
     public ControlDeckConfig Controls { get; set; } = new();
     public string? DeviceSerial { get; set; }
     public string[] IgnoredDeviceSerials { get; set; } = [];

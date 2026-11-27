@@ -192,6 +192,7 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
     private volatile QuotaProvider? _claude;
     private volatile QuotaProvider? _codex;
     private volatile QuotaProvider? _codexLive;
+    private volatile QuotaProvider? _remoteCodex;
     private volatile string? _codexLiveError;
     private volatile QuotaProvider? _antigravity;
     private long _claudeNextAt;           // wall-clock ms of the next Claude request
@@ -239,7 +240,10 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
             .Where(p => p.Id is not ("claude" or "codex" or "antigravity" or "grok"))
             .Select(p => CodexBar.Select(null, p, now))
             .OfType<QuotaProvider>();
-        return core.Concat(_extraClaudeView).Concat(extra).Select(p => Rolled(p, now)).ToList();
+        var result = core.Concat(_extraClaudeView).Concat(extra).Select(p => Rolled(p, now)).ToList();
+        if (!string.IsNullOrWhiteSpace(config?.Get().RemoteCodexImportPath))
+            result.Add(RemoteCodex.Status(_remoteCodex, now));
+        return result;
     }
 
     /// <summary>A window whose reset time has passed started over: the last reading (kept while the tool is not used) no longer applies.</summary>
@@ -446,6 +450,13 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
                 }
             }
             CodexTick();
+            // Only a separate, sanitized quota snapshot crosses the shared folder.
+            var remoteCfg = config?.Get();
+            var remoteNow = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            if (!string.IsNullOrWhiteSpace(remoteCfg?.RemoteCodexExportPath) && IsCodexLiveEnabled())
+                RemoteCodex.TryExport(remoteCfg.RemoteCodexExportPath, _codexLive, remoteNow);
+            _remoteCodex = string.IsNullOrWhiteSpace(remoteCfg?.RemoteCodexImportPath)
+                ? null : RemoteCodex.Read(remoteCfg.RemoteCodexImportPath, remoteNow);
 
             if (Environment.TickCount64 >= _nextAntigravity)
             {

@@ -554,7 +554,7 @@ body.offline .w-media.phone-song .offline-msg { display: none; }
 .disks { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px; }
 
 /* ---------- AI quotas ---------- */
-.w-quotas { background: none; border: 0; }
+.w-quotas, .w-remote-codex { background: none; border: 0; }
 .q-grid { height: 100%; display: flex; gap: 10px; }
 .q-card {
   position: relative; display: flex; flex-direction: column; padding: 10px 14px; min-width: 0; overflow: hidden;

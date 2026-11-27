@@ -88,3 +88,8 @@ unknown style or font names are discarded, and appearance does not accept arbitr
 ## Daylight themes (fork)
 
 In **General → Display → Theme**, choose **Light**, **Contrast** (white surfaces, darker labels and stronger borders), or **Auto** (Light from 07:00 until 20:00 local time, Default otherwise). Auto does not change the separate Night mode settings. Existing themes are unchanged. Disable dark wallpaper or night mode if they reduce daylight readability.
+
+## Remote Codex (fork)
+
+Run the fork's Windows agent both on the VM and the host, under the respective signed-in users.
+On the VM enable **General → AI quotas & CodexBar → Read live Codex quotas with the Codex CLI**, keep Codex selected, and enter an absolute JSON export path in a trusted VM shared folder. On the host enter the same file's host-side absolute path in **Remote Codex · Import JSON** (leave Export blank). Save both. Do not copy Codex credentials or expose the settings port. Add **Remote Codex** to any page via the widget picker; the existing **Quota ring** can also select Remote Codex once the host import is configured. The VM publishes only the two measured windows and their reset times. An unavailable file or a reading older than six minutes shows no live values rather than pretending the quota reset. Paths are agent-only.

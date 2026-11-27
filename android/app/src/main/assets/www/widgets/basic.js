@@ -587,7 +587,7 @@ W.quotas = {
           const pctEl = h('div', 'q-pct', String(Math.round(l.percent)), h('small', null, '%'));
           if (compact) pctEl.style.fontSize = 'calc(22px * var(--widget-font-scale, 1))';
           dial.appendChild(pctEl);
-          rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-label', quotaText(l.label)), p.id === 'codex' ? h('div', 'q-left', tpv('{n}% left', { n: Math.max(0, Math.round(100 - l.percent)) })) : null, h('div', 'q-reset', fmtReset(l.resetsAt)),
+          rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-label', quotaText(l.label)), (p.id === 'codex' || p.id === 'remote-codex') ? h('div', 'q-left', tpv('{n}% left', { n: Math.max(0, Math.round(100 - l.percent)) })) : null, h('div', 'q-reset', fmtReset(l.resetsAt)),
             pace ? h('div', 'q-pace ' + pace.cls, pace.text) : null));
         }
         if (!p.limits.length) rings.appendChild(h('div', 'q-reset', tp('No data')));
@@ -668,6 +668,13 @@ W.quotas = {
 };
 
 W.codexbar = W.quotas;
+W['remote-codex'] = {
+  ...W.quotas,
+  create(box, args) {
+    box.classList.add('w-quotas');
+    return W.quotas.create(box, { ...args, o: { ...(args.o || {}), providers: ['remote-codex'], rotate: false, pageSize: 0, showOverview: false } });
+  }
+};
 
 W.sessions = {
   needs: ['work', 'tick'],
